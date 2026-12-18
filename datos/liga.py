@@ -37,6 +37,21 @@ def goles_por_fecha(base):
     return consultar(base, "goles_por_fecha")
 
 
+def posiciones(base: sqlite3.Connection) -> list[tuple]:
+    """Devuelve la tabla de posiciones ordenada del torneo."""
+    return consultar(base, "posiciones")
+
+
+def imprimir_posiciones(filas: list[tuple]) -> None:
+    """Imprime la tabla de posiciones en texto simple."""
+    print("\nPosiciones:")
+    for fila in filas:
+        equipo, pts, pj, g, e, p, gf, gc, dg = fila
+        print(f"{equipo} - {pts} pts | PJ:{pj} G:{g} E:{e} P:{p} GF:{gf} GC:{gc} DG:{dg}")
+
+
 if __name__ == "__main__":
-    for fecha, goles in goles_por_fecha(cargar()):
+    base = cargar()
+    for fecha, goles in goles_por_fecha(base):
         print(f"Fecha {fecha}: {goles} goles")
+    imprimir_posiciones(posiciones(base))
